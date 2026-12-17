@@ -15,7 +15,7 @@
     document.head.appendChild(style);
     var link = document.createElement('a');
     link.id = 'stargate-support-shortcut';
-    link.href = 'https://stargateedu.co.kr/support/';
+    link.href = 'https://stargateedu.co.kr/stargateedu/support/';
     link.setAttribute('aria-label', '대표와 직접 대화하기');
     link.textContent = '💬 대표와 직접 대화';
     document.body.appendChild(link);

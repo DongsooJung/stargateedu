@@ -96,8 +96,8 @@
     <section aria-label="사전 상담 안내">
       <div class="wrap">
         <div class="notice">
-          <div class="notice-label">사전 상담 접수 중</div>
-          <p><strong>정식 수강 신청·결제는 2026년 12월 11일 오픈 예정입니다.</strong><br>현재는 묣료 레벨테스트와 1:1 사전 상담을 접수합니다. 수업료·세부 시간표·수업 장소는 상담 시 안내하며, 상담 신청만으로 수강 확정이나 결제가 이루어지지 않습니다.</p>
+          <div class="notice-label">수강 신청·상담 접수 중</div>
+          <p><strong>정식 수강 신청과 1:1 상담을 함께 접수하고 있습니다.</strong><br>무료 레벨테스트와 상담을 먼저 진행하고, 과정·정원을 확인한 뒤 수강을 확정합니다. 수강료·세부 시간표·수업 장소는 상담에서 안내하며, 상담 신청만으로 수강 확정이나 결제가 이루어지지 않습니다. 교재·전자책은 <a href="https://shop.stargateedu.co.kr" target="_blank" rel="noopener">스토어</a>에서 구매할 수 있습니다.</p>
         </div>
       </div>
     </section>
@@ -147,11 +147,59 @@
       </div>
     </section>
 
+    <section id="tuition" aria-label="수강료·정원·환불 규정">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Tuition &amp; Policy</span>
+          <h2>수강료·정원·환불 규정</h2>
+          <p>수강료와 환불 규정은 아직 확정 전입니다. 확정되면 이 표에 금액만 반영하고, 그 전까지는 상담에서 안내합니다.</p>
+        </div>
+        <!-- 수강료 확정 시: 아래 표를 감싼 div의 data-tuition-status를 pending → confirmed로 바꾸고,
+             각 칸의 data-tuition-field="price"/"refund" 안 텍스트를 금액·기준으로 교체하세요.
+             상담 폼의 희망 과정 값(winter-gifted · koi-mid · koi-high)과 data-course가 대응합니다. -->
+        <div data-tuition-status="pending" style="overflow-x:auto;background:#fff;border:1px solid #e7eaf4;border-radius:16px">
+          <table style="width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px">
+            <caption style="caption-side:bottom;text-align:left;padding:12px 16px 14px;color:#6b7594;font-size:12.5px;line-height:1.6">2027 시즌 겨울방학 집중반 · 수강료와 환불 규정은 확정 전(상담 후 안내)입니다. 정원은 공고된 반별 6명 기준입니다.</caption>
+            <thead>
+              <tr style="background:#f7f8fc;color:#0b1738;text-align:left">
+                <th scope="col" style="padding:12px 16px;border-bottom:1px solid #e7eaf4">과정</th>
+                <th scope="col" style="padding:12px 16px;border-bottom:1px solid #e7eaf4">수강료</th>
+                <th scope="col" style="padding:12px 16px;border-bottom:1px solid #e7eaf4">정원</th>
+                <th scope="col" style="padding:12px 16px;border-bottom:1px solid #e7eaf4">환불 규정</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" style="padding:12px 16px;border-bottom:1px solid #eef0f7;text-align:left;color:#0b1738">A · 영재고 지원반</th>
+                <td data-course="winter-gifted" data-tuition-field="price" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">상담 후 안내 (확정 전)</td>
+                <td data-course="winter-gifted" data-tuition-field="capacity" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">6명</td>
+                <td data-course="winter-gifted" data-tuition-field="refund" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">확정 전 · 상담 시 안내</td>
+              </tr>
+              <tr>
+                <th scope="row" style="padding:12px 16px;border-bottom:1px solid #eef0f7;text-align:left;color:#0b1738">B · KOI 중등 실적반</th>
+                <td data-course="koi-mid" data-tuition-field="price" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">상담 후 안내 (확정 전)</td>
+                <td data-course="koi-mid" data-tuition-field="capacity" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">6명</td>
+                <td data-course="koi-mid" data-tuition-field="refund" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">확정 전 · 상담 시 안내</td>
+              </tr>
+              <tr>
+                <th scope="row" style="padding:12px 16px;border-bottom:1px solid #eef0f7;text-align:left;color:#0b1738">C · KOI 고등부반</th>
+                <td data-course="koi-high" data-tuition-field="price" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">상담 후 안내 (확정 전)</td>
+                <td data-course="koi-high" data-tuition-field="capacity" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">6명</td>
+                <td data-course="koi-high" data-tuition-field="refund" style="padding:12px 16px;border-bottom:1px solid #eef0f7;color:#6b7594">확정 전 · 상담 시 안내</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:14px 0 0;color:#6b7594;font-size:13px;line-height:1.7">확정 전까지는 금액을 약속하지 않습니다. 환불 규정은 확정 시 개강 전·개강 후 기준으로 이 표에 함께 적고, 수강 신청 화면에도 같은 값을 표시합니다.</p>
+        <p style="margin:20px 0 0"><a href="/consult/?topic=koi-camp&amp;from=winter-2027" data-conversion-step="class_to_consult" data-conversion-topic="koi-camp" style="display:inline-flex;align-items:center;gap:6px;padding:13px 20px;border-radius:12px;background:#0b1738;color:#fff;text-decoration:none;font-weight:800;font-size:15px">상담 신청하고 수강료 안내받기 →</a></p>
+      </div>
+    </section>
+
     <section id="level-test">
       <div class="wrap">
         <div class="section-head">
           <span class="kicker">Level Test & Placement</span>
-          <h2>묣료 레벨테스트 후 반을 제안합니다</h2>
+          <h2>무료 레벨테스트 후 반을 제안합니다</h2>
           <p>학생이 지금 무엇을 알고 어디에서 막히는지 확인한 뒤, 가장 적합한 과정과 학습 방향을 안내합니다.</p>
         </div>
         <div class="steps">
@@ -171,7 +219,7 @@
             <div><dt>기간</dt><dd>2026.12.28(월)~2027.02.27(토), 9주</dd></div>
             <div><dt>정원</dt><dd>반별 6명</dd></div>
             <div><dt>개강</dt><dd>2026.12.28(월)</dd></div>
-            <div><dt>정식 오픈</dt><dd>2026.12.11(금)</dd></div>
+            <div><dt>정식 오픈</dt><dd>수강 신청·상담 접수 중</dd></div>
           </dl>
         </article>
         <article class="info-card">
@@ -190,7 +238,7 @@
       <div class="wrap">
         <div class="section-head"><span class="kicker">FAQ</span><h2>신청 전 확인해 주세요</h2></div>
         <div class="faq">
-          <details><summary>지금 상담을 신청하면 자동으로 수강 확정되나요?</summary><p>아닙니다. 현재 접수는 묣료 레벨테스트와 사전 상담을 위한 것입니다. 정식 수강 신청과 결제는 12월 11일 오픈에 맞춰 별도로 안내합니다.</p></details>
+          <details><summary>지금 상담을 신청하면 자동으로 수강 확정되나요?</summary><p>아닙니다. 접수는 무료 레벨테스트와 1:1 상담을 위한 것입니다. 상담에서 과정·정원·수강료를 확인해 수강을 정하고, 확정 후 결제 방법과 일정을 별도로 안내합니다.</p></details>
           <details><summary>수업료와 요일·시간은 언제 알 수 있나요?</summary><p>수업료, 세부 시간표, 수업 장소는 현재 확정 전입니다. 학생의 목표와 가능 시간을 확인한 뒤 상담에서 안내하며, 확정 전까지 임의의 금액이나 일정을 약속하지 않습니다.</p></details>
           <details><summary>학년이 맞지 않아도 레벨테스트를 받을 수 있나요?</summary><p>상담 신청은 가능합니다. 표기된 학년은 기본 대상이며, 실제 반 배정은 레벨테스트와 상담 결과를 바탕으로 결정합니다.</p></details>
         </div>
