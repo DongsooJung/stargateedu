@@ -251,17 +251,60 @@ async function geocodeJuso(address, district) {
   return inSeoul ? { latitude, longitude } : null;
 }
 
+const OVERPASS_ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.openstreetmap.fr/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+];
+const OVERPASS_TIMEOUT_MS = 90000;
+
+async function fetchOverpassDistrict(district) {
+  const query = `[out:json][timeout:180];area["boundary"="administrative"]["name"="${district}"]->.a;nwr["addr:street"]["addr:housenumber"](area.a);out center;`;
+  let lastError;
+  for (const endpoint of OVERPASS_ENDPOINTS) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const url = new URL(endpoint);
+        url.searchParams.set("data", query);
+        const response = await fetch(url, {
+          headers: {
+            "User-Agent": "STARGATE-Seoul-Realtor-Research/1.0 (https://www.stargateedu.co.kr/stargateedu/research/seoul-realtors/)",
+          },
+          signal: AbortSignal.timeout(OVERPASS_TIMEOUT_MS),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const text = await response.text();
+        let payload;
+        try {
+          payload = JSON.parse(text);
+        } catch {
+          throw new Error("JSON이 아닌 응답 (Overpass 오류 페이지)");
+        }
+        if (!Array.isArray(payload.elements) || payload.elements.length === 0) throw new Error("elements 없음");
+        return payload;
+      } catch (error) {
+        lastError = error;
+        console.warn(`Overpass ${district} 실패 (${new URL(endpoint).host}, 시도 ${attempt + 1}): ${error.message}`);
+        if (error.name === "TimeoutError") break; // 응답이 없으면 다음 미러로 바로 넘어간다
+        await sleep(attempt === 0 ? 2000 : 5000);
+      }
+    }
+  }
+  throw lastError;
+}
+
 async function fetchOverpassAddressIndex() {
   const index = new Map();
+  const failed = [];
   for (const district of TARGET_DISTRICTS) {
-    const query = `[out:json][timeout:180];area["boundary"="administrative"]["name"="${district}"]->.a;nwr["addr:street"]["addr:housenumber"](area.a);out center;`;
-    const url = new URL("https://overpass-api.de/api/interpreter");
-    url.searchParams.set("data", query);
-    const payload = await fetchJson(url, {
-      headers: {
-        "User-Agent": "STARGATE-Seoul-Realtor-Research/1.0 (https://www.stargateedu.co.kr/stargateedu/research/seoul-realtors/)",
-      },
-    }, 2);
+    let payload;
+    try {
+      payload = await fetchOverpassDistrict(district);
+    } catch (error) {
+      console.warn(`OSM 주소점 수집 실패: ${district} (${error.message})`);
+      failed.push(district);
+      continue;
+    }
     for (const element of payload.elements || []) {
       const street = String(element.tags?.["addr:street"] || "").normalize("NFKC").replace(/\s+/g, "");
       const number = String(element.tags?.["addr:housenumber"] || "").trim();
@@ -272,6 +315,11 @@ async function fetchOverpassAddressIndex() {
       if (!index.has(key)) index.set(key, { latitude, longitude });
     }
     console.log(`OSM 주소점 수집: ${district} · 누적 ${index.size}건`);
+  }
+  if (failed.length) {
+    const error = new Error(`Overpass API 주소점 수집 실패: ${failed.join(", ")}`);
+    error.code = "OVERPASS_UNAVAILABLE";
+    throw error;
   }
   return index;
 }
@@ -341,7 +389,16 @@ const sourceUrl = SEOUL_KEY
   ? "https://data.seoul.go.kr/dataList/OA-15550/A/1/datasetView.do"
   : "https://www.data.go.kr/data/15107745/openapi.do";
 const rawRows = SEOUL_KEY ? await fetchSeoulRows() : await fetchStandardRows();
-const selected = await geocodeMissing(await retainKnownCoordinates(selectBalanced(rawRows)));
+let selected;
+try {
+  selected = await geocodeMissing(await retainKnownCoordinates(selectBalanced(rawRows)));
+} catch (error) {
+  if (error.code === "OVERPASS_UNAVAILABLE") {
+    console.log(`::warning::${error.message} — 기존 지도 데이터(research/seoul-realtors/data/latest.json)를 유지하고 종료합니다.`);
+    process.exit(0);
+  }
+  throw error;
+}
 const records = selected.map(({ latitude, longitude, ...row }) => ({ ...row, latitude, longitude }));
 const mappedRecords = records.filter(hasCoordinates).length;
 const districtCounts = Object.fromEntries(TARGET_DISTRICTS.map((district) => [district, records.filter((row) => row.district === district).length]));

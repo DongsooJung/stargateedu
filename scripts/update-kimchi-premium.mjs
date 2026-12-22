@@ -5,6 +5,7 @@
 // 출력: research/kimchi-premium/data/latest.json (인증키 불필요)
 
 import { writeFile, mkdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
 
 const OUT = new URL("../research/kimchi-premium/data/latest.json", import.meta.url);
 const OZ = 31.1034768;
@@ -46,6 +47,49 @@ async function naverHistory(kind, code, until) {
     await sleep(200);
   }
   return Object.fromEntries(out.map((x) => [x.localTradedAt.slice(0, 10), num(x.closePrice)]));
+}
+
+// 야후 파이낸스 일별 시세 (네이버 해외 금속 API가 401을 반환해 대체)
+// full: 진행 중인 봉 포함 전체, completed: 진행 중인 봉을 뺀 완료 세션 기준
+async function yahooHistory(symbol) {
+  let lastError;
+  for (const host of ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(`https://${host}/v8/finance/chart/${encodeURIComponent(symbol)}?range=5y&interval=1d`, {
+          headers: { "User-Agent": "Mozilla/5.0 (stargateedu kimchi-premium bot)" },
+        });
+        if (!res.ok) throw new Error(`${res.status} ${host} ${symbol}`);
+        const json = await res.json();
+        const result = json?.chart?.result?.[0];
+        const ts = result?.timestamp || [];
+        const closes = result?.indicators?.quote?.[0]?.close || [];
+        const rows = ts.map((t, i) => [utcDate(t * 1000), closes[i]]).filter(([, c]) => Number.isFinite(c));
+        if (rows.length < 200) throw new Error(`series too short: ${rows.length}`);
+        const liveTs = Number(result?.meta?.regularMarketTime || 0);
+        const completed = ts.at(-1) === liveTs ? rows.filter(([d]) => d !== utcDate(liveTs * 1000)) : rows;
+        return {
+          full: Object.fromEntries(rows.map(([d, c]) => [d, r2(c)])),
+          completed: Object.fromEntries(completed.map(([d, c]) => [d, r2(c)])),
+        };
+      } catch (e) {
+        lastError = e;
+        await sleep(1000);
+      }
+    }
+  }
+  throw lastError;
+}
+
+// 해외 금속 일별 시세: 야후 우선, 실패 시 네이버
+async function overseasMetals(naverCode, yahooSymbol, until) {
+  try {
+    return await yahooHistory(yahooSymbol);
+  } catch (e) {
+    console.warn(`Yahoo ${yahooSymbol} failed: ${e.message} — Naver fallback`);
+    const rows = await naverHistory("metals", naverCode, until);
+    return { full: rows, completed: rows };
+  }
 }
 
 // 정렬된 날짜 배열에서 d 이전(strict) 또는 d 이하의 마지막 값
@@ -115,13 +159,11 @@ async function main() {
   const today = kstDate(now);
   const threeYearsAgo = kstDate(new Date(now.getTime() - 3 * 365.25 * 864e5));
 
-  // 금·은·환율
-  const [krx, gc, si, fx] = [
-    await naverHistory("metals", "M04020000", threeYearsAgo),
-    await naverHistory("metals", "GCcv1", threeYearsAgo),
-    await naverHistory("metals", "SIcv1", threeYearsAgo),
-    await naverHistory("exchange", "FX_USDKRW", threeYearsAgo),
-  ];
+  // 금·은·환율 (해외 금속은 야후 파이낸스, 국내 금·환율은 네이버)
+  const krx = await naverHistory("metals", "M04020000", threeYearsAgo);
+  const fx = await naverHistory("exchange", "FX_USDKRW", threeYearsAgo);
+  const gc = (await overseasMetals("GCcv1", "GC=F", threeYearsAgo)).full;
+  const si = (await overseasMetals("SIcv1", "SI=F", threeYearsAgo)).completed;
   const gcKeys = Object.keys(gc).sort(), fxKeys = Object.keys(fx).sort(), siKeys = Object.keys(si).sort();
 
   const gold = [];
@@ -173,7 +215,7 @@ async function main() {
     usdt, usdtPrem: r2((usdt / fxNow - 1) * 100),
     overseasSource: ov.source,
     coins, gold, goldNow: gold.at(-1), coinHist,
-    silver: { usdOz: silverUsd, date: silverDate, krwG: Math.round((silverUsd * fxNow) / OZ), krwDon: Math.round(((silverUsd * fxNow) / OZ) * 3.75) },
+    silver: { usdOz: r2(silverUsd), date: silverDate, krwG: Math.round((silverUsd * fxNow) / OZ), krwDon: Math.round(((silverUsd * fxNow) / OZ) * 3.75) },
     stats,
   };
 
@@ -184,5 +226,9 @@ async function main() {
 
 main().catch((e) => {
   console.error(e);
+  if (existsSync(OUT)) {
+    console.log(`::warning::김프 레이더 갱신 실패 — 기존 캐시 유지: ${e.message}`);
+    process.exit(0);
+  }
   process.exit(1);
 });
