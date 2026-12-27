@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>크몽 자동화 서비스 시장 연구 | STARGATE RESEARCH</title>
-  <meta name="description" content="크몽 업무·수익·크롤링·AI 자동화 서비스의 가격, 작업기간, 거래 및 만족도 지표를 승인된 데이터로 분석하는 연구 대시보드입니다.">
+  <meta name="description" content="크몽 업무·수익·크롤링·AI 자동화 서비스의 가격, 작업기간, 거래 및 만족도 지표를 공개 검색 표본으로 분석하는 연구 대시보드입니다.">
   <link rel="canonical" href="https://stargateedu.co.kr/stargateedu/research/kmong-automation/">
   <style>
     :root{--navy:#0b1738;--navy2:#172654;--gold:#d9a441;--gold2:#f1c77a;--paper:#f5f7fb;--line:#e2e7f0;--text:#182038;--muted:#68728d;--green:#0c8a5e;--amber:#b36a00;--red:#b42318}
@@ -22,7 +22,7 @@
 </head>
 <body>
   <nav class="top"><div class="wrap"><a class="brand" href="../">STARGATE <b>RESEARCH</b></a><div class="nav"><a href="#dashboard">데이터</a><a href="#scope">범위</a><a href="#method">수집 구조</a><a href="../">연구 허브</a><a href="../../">홈</a></div></div></nav>
-  <header class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">MARKET INTELLIGENCE · AUTHORIZATION-GATED</span><h1>크몽 <span>자동화 서비스</span><br>시장 연구 대시보드</h1><p class="lead">업무 자동화·수익 자동화·크롤링·AI 자동화 서비스의 가격, 납기, 거래와 만족도 지표를 동일한 스키마로 축적해 시장 포지셔닝과 상품 설계에 활용합니다.</p></div><aside class="hero-card"><span class="state" id="collection-state">승인 데이터 연결 대기</span><h2>허가 기반 수집 원칙</h2><p>크몽의 별도 수집 허가와 robots 정책을 모두 확인한 경우에만 실행합니다. 로그인·CAPTCHA·비공개 API 우회 기능은 포함하지 않습니다.</p></aside></div></header>
+  <header class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">MARKET INTELLIGENCE · PUBLIC SEARCH SAMPLE</span><h1>크몽 <span>자동화 서비스</span><br>시장 연구 대시보드</h1><p class="lead">업무 자동화·수익 자동화·크롤링·AI 자동화 서비스의 가격, 납기, 거래와 만족도 지표를 동일한 스키마로 축적해 시장 포지셔닝과 상품 설계에 활용합니다.</p></div><aside class="hero-card"><span class="state" id="collection-state">공개 검색 표본 연결 중</span><h2>검증 가능한 공개 표본</h2><p>검색 색인에 공개된 서비스 상세 페이지를 확인해 작성한 비전수 표본입니다. 확인되지 않은 값은 추정하지 않고 비워 두며, 각 행에서 원문을 다시 열 수 있습니다.</p></aside></div></header>
   <main><div class="wrap">
     <section class="kpis" aria-label="주요 지표">
       <article class="kpi"><strong id="kpi-count">0</strong><span>서비스 레코드</span></article>
@@ -32,9 +32,9 @@
     </section>
 
     <section class="panel" id="dashboard">
-      <div class="panel-head"><div><h2>승인 데이터 탐색</h2><p id="data-status">허가된 CSV가 배포되면 자동으로 표시됩니다. 로컬 CSV를 선택해 브라우저에서 먼저 검증할 수도 있습니다.</p></div><div class="actions"><label class="btn primary" for="csv-file">CSV 불러오기</label><input id="csv-file" type="file" accept=".csv,text/csv" hidden><button class="btn" id="download" type="button" disabled>현재 결과 CSV</button></div></div>
+      <div class="panel-head"><div><h2>공개 검색 표본 탐색</h2><p id="data-status">2026년 12월 27일 확인한 공개 검색 표본을 불러오는 중입니다. 전수조사가 아니며 빈 값은 공개 페이지에서 확인되지 않은 항목입니다.</p></div><div class="actions"><label class="btn primary" for="csv-file">CSV 불러오기</label><input id="csv-file" type="file" accept=".csv,text/csv" hidden><button class="btn" id="download" type="button" disabled>현재 결과 CSV</button></div></div>
       <div class="filters"><input id="search" type="search" placeholder="서비스명 또는 전문가명 검색" aria-label="서비스 검색"><select id="category" aria-label="카테고리 선택"><option value="">전체 카테고리</option><option value="663">업무 자동화</option><option value="662">수익 자동화</option><option value="645">크롤링·스크래핑</option><option value="668">AI 자동화 프로그램</option></select><button class="btn" id="reset" type="button">필터 초기화</button></div>
-      <div class="table-wrap"><table><thead><tr><th>서비스</th><th>카테고리</th><th>전문가</th><th>최저가</th><th>작업일</th><th>거래</th><th>만족도</th><th>수집시각</th></tr></thead><tbody id="rows"><tr><td class="empty" colspan="8">아직 공개할 승인 데이터가 없습니다.</td></tr></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>서비스</th><th>카테고리</th><th>전문가</th><th>최저가</th><th>작업일</th><th>거래</th><th>만족도</th><th>수집시각</th></tr></thead><tbody id="rows"><tr><td class="empty" colspan="8">표본 데이터를 불러오지 못했습니다.</td></tr></tbody></table></div>
     </section>
 
     <section class="panel" id="scope"><div class="panel-head"><div><h2>연구 범위</h2><p>서비스 성격이 겹치는 네 개 카테고리를 동일 기준으로 비교합니다.</p></div></div><div class="categories">
@@ -45,7 +45,7 @@
     </div></section>
 
     <section class="two" id="method">
-      <article class="panel"><div class="panel-head"><div><h2>수집·분석 구조</h2><p>네트워크 실행과 공개 화면을 분리합니다.</p></div></div><div class="steps">
+      <article class="panel"><div class="panel-head"><div><h2>수집·분석 구조</h2><p>현재 공개 표본과 향후 허가 기반 자동 수집을 분리합니다.</p></div></div><div class="steps">
         <div class="step"><b>1</b><div><strong>Permission Gate</strong><span>플랫폼 허가 참조번호·담당자·허용 범위를 실행 전에 검증</span></div></div>
         <div class="step"><b>2</b><div><strong>Firecrawl / HTTP</strong><span>robots 확인 후 공개 카테고리와 상세 URL을 최소 빈도로 조회</span></div></div>
         <div class="step"><b>3</b><div><strong>Normalize</strong><span>가격·납기·수정·거래·만족도를 공통 레코드로 정규화</span></div></div>
@@ -54,9 +54,9 @@
       <article class="panel guard"><div class="panel-head"><div><h2>안전장치</h2><p>승인 없는 자동 요청이 발생하지 않도록 실패 폐쇄 방식으로 구현했습니다.</p></div></div><ul><li>허가 환경변수 3종이 없으면 네트워크 실행 차단</li><li>robots.txt 확인 실패 또는 비허용 URL은 즉시 중단</li><li>요청 간격 기본 6초, 2초 미만 설정 거부</li><li>401·403·429 응답 시 즉시 전체 수집 중단</li><li>연락처·프로필 원문·리뷰 본문·상세 설명은 저장 제외</li><li>로컬 CSV는 서버 전송 없이 현재 브라우저에서만 처리</li></ul></article>
     </section>
 
-    <section class="panel"><div class="panel-head"><div><h2>표준 데이터 스키마</h2><p>대시보드와 후속 가격·경쟁 분석에 사용하는 핵심 필드입니다.</p></div></div><div class="schema"><code>gig_id</code><code>url</code><code>category_id</code><code>category_name</code><code>title</code><code>seller_name</code><code>min_price_krw</code><code>packages_json</code><code>delivery_days_json</code><code>revision_counts_json</code><code>transaction_count</code><code>satisfaction_pct</code><code>review_count</code><code>response_time</code><code>tax_invoice</code><code>collected_at</code></div><div class="source-note">현재 페이지는 수집기 구현 상태와 승인 데이터를 분리해 공개합니다. 데이터가 0건인 것은 오류가 아니라, 크몽의 별도 허가 참조값과 승인된 데이터 파일이 아직 운영 환경에 연결되지 않았다는 뜻입니다.</div></section>
+    <section class="panel"><div class="panel-head"><div><h2>표준 데이터 스키마</h2><p>대시보드와 후속 가격·경쟁 분석에 사용하는 핵심 필드입니다.</p></div></div><div class="schema"><code>gig_id</code><code>url</code><code>category_id</code><code>category_name</code><code>title</code><code>seller_name</code><code>min_price_krw</code><code>packages_json</code><code>delivery_days_json</code><code>revision_counts_json</code><code>transaction_count</code><code>satisfaction_pct</code><code>review_count</code><code>response_time</code><code>tax_invoice</code><code>collected_at</code></div><div class="source-note">현재 데이터는 2026년 12월 27일 공개 검색 색인에서 확인한 12건의 비전수 표본입니다. 가격·거래·만족도는 확인 시점의 공개 값이며, 빈 항목은 추정하지 않았습니다. 크몽 대상의 정기·전수 자동 수집은 플랫폼 허가가 확인된 뒤에만 별도 실행합니다.</div></section>
   </div></main>
-  <footer><div class="wrap">© 2026 Stargate Corp · <a href="../">STARGATE 연구 대시보드</a> · 기준일 2026-09-01</div></footer>
+  <footer><div class="wrap">© 2026 Stargate Corp · <a href="../">STARGATE 연구 대시보드</a> · 표본 확인일 2026-12-27</div></footer>
   <script>
   (function(){
     var allRows=[], filtered=[], rawCsv="";
@@ -67,10 +67,10 @@
     function jsonList(value){try{var parsed=JSON.parse(value||"[]");return Array.isArray(parsed)&&parsed.length?parsed.join("·"):"—";}catch(e){return"—";}}
     function cell(text,cls){var td=document.createElement("td");td.textContent=text||"—";if(cls)td.className=cls;return td;}
     function render(){var q=search.value.trim().toLowerCase(),cat=category.value;filtered=allRows.filter(function(r){return(!cat||r.category_id===cat)&&(!q||((r.title||"")+" "+(r.seller_name||"")).toLowerCase().indexOf(q)>=0);});tbody.textContent="";if(!filtered.length){var tr=document.createElement("tr"),td=cell(allRows.length?"조건에 맞는 서비스가 없습니다.":"아직 공개할 승인 데이터가 없습니다.","empty");td.colSpan=8;tr.appendChild(td);tbody.appendChild(tr);}else{filtered.forEach(function(r){var tr=document.createElement("tr"),title=document.createElement("td"),a=document.createElement("a");a.className="link";a.href=r.url||"#";a.target="_blank";a.rel="noopener noreferrer";a.textContent=r.title||("서비스 "+r.gig_id);title.appendChild(a);tr.appendChild(title);tr.appendChild(cell(r.category_name||r.category_id));tr.appendChild(cell(r.seller_name));tr.appendChild(cell(won(r.min_price_krw),"price"));tr.appendChild(cell(jsonList(r.delivery_days_json)));tr.appendChild(cell(r.transaction_count));tr.appendChild(cell(r.satisfaction_pct?r.satisfaction_pct+"%":"—"));tr.appendChild(cell(shortDate(r.collected_at)));tbody.appendChild(tr);});}download.disabled=!filtered.length;}
-    function metrics(){document.getElementById("kpi-count").textContent=allRows.length.toLocaleString("ko-KR");var prices=allRows.map(function(r){return Number(r.min_price_krw);}).filter(function(n){return n>0;}).sort(function(a,b){return a-b;});var mid=prices.length?prices[Math.floor(prices.length/2)]:0;document.getElementById("kpi-price").textContent=mid?won(mid):"—";var sat=allRows.map(function(r){return Number(r.satisfaction_pct);}).filter(function(n){return n>0;});document.getElementById("kpi-satisfaction").textContent=sat.length?(sat.reduce(function(a,b){return a+b;},0)/sat.length).toFixed(1)+"%":"—";var dates=allRows.map(function(r){return r.collected_at;}).filter(Boolean).sort();document.getElementById("kpi-updated").textContent=dates.length?shortDate(dates[dates.length-1]):"대기";if(allRows.length){document.getElementById("collection-state").textContent="승인 데이터 연결됨";document.getElementById("data-status").textContent="승인된 최신 스냅샷 "+allRows.length.toLocaleString("ko-KR")+"건을 표시합니다.";}}
+    function metrics(){document.getElementById("kpi-count").textContent=allRows.length.toLocaleString("ko-KR");var prices=allRows.map(function(r){return Number(r.min_price_krw);}).filter(function(n){return n>0;}).sort(function(a,b){return a-b;});var mid=prices.length?prices[Math.floor(prices.length/2)]:0;document.getElementById("kpi-price").textContent=mid?won(mid):"—";var sat=allRows.map(function(r){return Number(r.satisfaction_pct);}).filter(function(n){return n>0;});document.getElementById("kpi-satisfaction").textContent=sat.length?(sat.reduce(function(a,b){return a+b;},0)/sat.length).toFixed(1)+"%":"—";var dates=allRows.map(function(r){return r.collected_at;}).filter(Boolean).sort();document.getElementById("kpi-updated").textContent=dates.length?shortDate(dates[dates.length-1]):"대기";if(allRows.length){document.getElementById("collection-state").textContent="공개 검색 표본 연결됨";document.getElementById("data-status").textContent="공개 검색 표본 "+allRows.length.toLocaleString("ko-KR")+"건을 표시합니다. 전수조사가 아니며 빈 값은 미확인 항목입니다.";}}
     function load(text,label){var parsed=parseCsv(text);if(!parsed.length||!("gig_id" in parsed[0])){document.getElementById("data-status").textContent="CSV 형식을 확인해 주세요. gig_id 헤더가 필요합니다.";return;}rawCsv=text;allRows=parsed;metrics();render();document.getElementById("data-status").textContent=label+" · "+allRows.length.toLocaleString("ko-KR")+"건을 브라우저에서 표시합니다.";}
     search.addEventListener("input",render);category.addEventListener("change",render);document.getElementById("reset").addEventListener("click",function(){search.value="";category.value="";render();});document.getElementById("csv-file").addEventListener("change",function(event){var file=event.target.files[0];if(!file)return;file.text().then(function(text){load(text,"로컬 CSV");});});download.addEventListener("click",function(){var headers=Object.keys(filtered[0]||{}),lines=[headers.join(",")];filtered.forEach(function(r){lines.push(headers.map(function(h){var v=String(r[h]||"").replace(/"/g,'""');return '"'+v+'"';}).join(","));});var blob=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kmong-automation-filtered.csv";a.click();URL.revokeObjectURL(a.href);});
-    fetch("./data/kmong-latest.csv?ts="+Date.now(),{cache:"no-store"}).then(function(response){if(!response.ok)throw new Error("NO_APPROVED_DATA");return response.text();}).then(function(text){load(text,"승인 데이터");}).catch(function(){render();});
+    fetch("./data/kmong-latest.csv?ts="+Date.now(),{cache:"no-store"}).then(function(response){if(!response.ok)throw new Error("NO_APPROVED_DATA");return response.text();}).then(function(text){load(text,"공개 검색 표본");}).catch(function(){render();});
   })();
   </script>
 </body>
