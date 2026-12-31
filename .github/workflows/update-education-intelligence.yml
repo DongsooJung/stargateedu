@@ -1,0 +1,44 @@
+name: Update education intelligence
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 18 * * 0" # Monday 03:15 KST
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update-education-intelligence.mjs"
+      - ".github/workflows/update-education-intelligence.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-education-intelligence
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Collect official NEIS academy data
+        env:
+          NEIS_API_KEY: ${{ secrets.NEIS_API_KEY }}
+          NEIS_OFFICE_CODE: "B10"
+        run: node scripts/update-education-intelligence.mjs
+      - name: Commit changed public aggregate
+        run: |
+          if git diff --quiet -- strategy/education-intelligence/data; then
+            echo "No data changes"
+            exit 0
+          fi
+          git config user.name "stargate-data-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- strategy/education-intelligence/data/latest.json strategy/education-intelligence/data/archive
+          git commit -m "data: refresh education intelligence"
+          git push
