@@ -1,0 +1,18 @@
+{
+  "mode": "setup",
+  "source": "NEIS_ACADEMY",
+  "generatedAt": "2026-12-31T05:18:42.709Z",
+  "message": "NEIS_API_KEY GitHub Actions secret을 등록하면 실데이터 수집이 시작됩니다.",
+  "metrics": {
+    "academyCount": null,
+    "gangnamCount": null,
+    "mathCount": null,
+    "englishCount": null
+  },
+  "records": [],
+  "dataQuality": {
+    "status": "SETUP",
+    "received": 0,
+    "duplicates": 0
+  }
+}
