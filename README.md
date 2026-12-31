@@ -17,6 +17,7 @@ GitHub Pages로 호스팅되는 STARGATE EDU 원페이지 랜딩입니다.
 - `strategy/kimstudy-math/` — 익명 샘플 기반 수학·과외시장 전략 데이터 테이블
 - `strategy/used-car/` — 중고차 일일 가격 전략 대시보드(페이지당 100건·CSV 내보내기)
 - `strategy/job-opportunities/` — 채용·체험공고 일일 TOP 20 전략 대시보드(JSON·CSV·날짜별 보관)
+- `strategy/education-intelligence/` — NEIS 기반 교육시장 Data Intelligence 파일럿(공개 집계·파생지표만 노출)
 - `research/seoul-realtors/` — 강남·서초·송파 공인중개사사무소 3,000개 공간지도 시범판
 - `research/kimchi-premium/` — 김프 레이더: 금(KRX vs COMEX)·코인·테더 김치 프리미엄 대시보드, `scripts/update-kimchi-premium.mjs`가 매일 16:20 KST 자동 갱신
 - `pmo/` — Notion 공식 API 기반 프로젝트 상태 대시보드
@@ -71,3 +72,11 @@ PMO의 `↻ 새로고침` 버튼은 공개 스냅샷을 캐시 없이 다시 조
 - **관리자**: 동수 (Stargate Corp CEO)
 - **최초 배포**: 2026-04-21
 - **엔진**: GitHub Pages + Cloudflare 없이 직접
+
+### 교육시장 Data Vault
+
+- `supabase/migrations/202612270001_create_data_vault.sql` — 출처·수집이력·Raw 메타·정제·Mart·컴플라이언스 스키마
+- `scripts/update-education-intelligence.mjs` — 서울 NEIS 학원·교습소 공식 API 수집기
+- `.github/workflows/update-education-intelligence.yml` — 매주 월요일 03:15 KST 자동 갱신
+- Actions secret `NEIS_API_KEY`가 없으면 공개 대시보드는 `SETUP` 상태를 유지하고, 키 등록 후 실데이터 모드로 전환됩니다.
+- 원본 개인정보·연락처는 공개 저장소에 저장하지 않고, 공개 화면에는 집계값과 공개필드 일부만 표시합니다.
