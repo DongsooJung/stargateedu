@@ -892,14 +892,18 @@
     var today = Date.UTC(+p[0], +p[1] - 1, +p[2]);
     var DAY = 86400000;
     var contests = [
-      {name:'1차 First Contest', open:Date.UTC(2027,0,8),  close:Date.UTC(2027,0,13)},
-      {name:'2차 Second Contest', open:Date.UTC(2027,0,29), close:Date.UTC(2027,1,3)},
-      {name:'3차 Third Contest', open:Date.UTC(2027,1,19), close:Date.UTC(2027,1,24)}
+      {name:'1차 대회', open:Date.UTC(2027,0,8),  close:Date.UTC(2027,0,13)},
+      {name:'2차 대회', open:Date.UTC(2027,0,29), close:Date.UTC(2027,1,3)},
+      {name:'3차 대회', open:Date.UTC(2027,1,19), close:Date.UTC(2027,1,24)}
     ];
     var label = '';
     for(var i = 0; i < contests.length; i++){
       var c = contests[i];
-      if(today < c.open){ label = ' · ' + c.name + ' D-' + Math.round((c.open - today) / DAY); break; }
+      if(today < c.open){
+        var n = Math.round((c.open - today) / DAY);
+        label = (i === 0) ? ' · D-' + n : ' · ' + c.name + ' D-' + n;
+        break;
+      }
       if(today < c.close){ label = ' · ' + c.name + ' 진행 중'; break; }
     }
     if(label){ el.textContent = label; el.hidden = false; }
